@@ -45,10 +45,11 @@ export default function SiteHeader({ links }: { links: NavLink[] }) {
                 const current = isCurrent(href);
                 return (
                   <li key={href}>
+                    {/* The ::after pad makes the tap area 44 px tall without moving the underline. */}
                     <Link
                       href={href}
                       aria-current={current ? "page" : undefined}
-                      className={`border-b pb-1 font-sans text-sm tracking-wide transition-colors duration-200 ${
+                      className={`relative border-b pb-1 font-sans text-sm after:absolute after:-inset-x-2 after:-inset-y-[11px] after:content-[''] tracking-wide transition-colors duration-200 ${
                         current
                           ? "border-accent text-foreground"
                           : "border-transparent text-muted-foreground hover:text-foreground"
