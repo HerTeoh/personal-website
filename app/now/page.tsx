@@ -28,7 +28,7 @@ export default function NowPage() {
     .filter((s) => s.items.length > 0);
 
   return (
-    <div className="min-h-screen bg-background px-6 md:px-16 lg:px-24 pb-12">
+    <div className="paper min-h-screen bg-background px-6 md:px-16 lg:px-24 pb-12">
 
       <main className="max-w-2xl py-20 md:py-28">
         <FadeIn>

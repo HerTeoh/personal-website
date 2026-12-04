@@ -32,15 +32,15 @@ export default function FoundationMap() {
     <figure ref={ref} className="m-0">
       <svg
         viewBox="0 0 520 210"
-        className="block w-full rounded-xl bg-[#F7F0E5]"
+        className="block w-full rounded-xl bg-[#F6F2EA]"
         role="img"
         aria-label="World map of my route: San Francisco, Berlin, Buenos Aires, a summer in Tokyo, Seoul, Hyderabad, London, then back to San Francisco"
       >
-        <path d={worldLand} fill="#EADCC8" stroke="#C9B699" strokeWidth={0.8} />
+        <path d={worldLand} fill="#E2DACB" stroke="#BDB6A3" strokeWidth={0.8} />
         <path
           d={ROUTE}
           fill="none"
-          stroke="#C4622D"
+          stroke="#E2672A"
           strokeWidth={1.8}
           strokeLinecap="round"
           strokeDasharray={ROUTE_LENGTH}
@@ -53,15 +53,15 @@ export default function FoundationMap() {
               cx={s.x}
               cy={s.y}
               r={7.5}
-              fill={s.hollow ? "#FAF7F2" : "#C4622D"}
-              stroke={s.hollow ? "#C4622D" : "#FAF7F2"}
+              fill={s.hollow ? "#F1ECE2" : "#E2672A"}
+              stroke={s.hollow ? "#E2672A" : "#F1ECE2"}
               strokeWidth={1.5}
             />
             <text
               x={s.x}
               y={s.y + 3.5}
               textAnchor="middle"
-              fill={s.hollow ? "#A34C1D" : "#FAF7F2"}
+              fill={s.hollow ? "#8E3C17" : "#F1ECE2"}
               style={{ font: "600 9px var(--font-inter), sans-serif" }}
             >
               {s.n}
@@ -74,7 +74,7 @@ export default function FoundationMap() {
           <li key={s.n}>
             <span className="mr-2 font-mono text-accent-strong">{s.n}</span>
             {s.name}
-            {s.note && <span className="italic text-[#5A4636]"> · {s.note}</span>}
+            {s.note && <span className="italic text-[#3E5248]"> · {s.note}</span>}
           </li>
         ))}
         <li>

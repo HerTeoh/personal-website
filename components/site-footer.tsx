@@ -9,7 +9,7 @@ export default function SiteFooter() {
   const soon = upcomingSections();
 
   return (
-    <footer className="border-t border-border bg-background px-6 pb-20 pt-16 md:px-12">
+    <footer className="paper border-t border-border bg-background px-6 pb-20 pt-16 md:px-12">
       <div className="mx-auto flex max-w-[1200px] flex-wrap gap-x-16 gap-y-12">
         <div className="min-w-0 flex-[1_1_260px]">
           <p className="font-serif text-[32px] leading-tight text-foreground">Her Teoh</p>

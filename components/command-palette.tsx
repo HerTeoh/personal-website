@@ -127,7 +127,7 @@ export default function CommandPalette({ items }: { items: PaletteItem[] }) {
         role="dialog"
         aria-modal="true"
         aria-label="Jump to"
-        className="relative w-full max-w-[640px] overflow-hidden rounded-2xl border border-border bg-background shadow-[0_30px_80px_-20px_rgba(44,31,20,0.5)]"
+        className="relative w-full max-w-[640px] overflow-hidden rounded-2xl border border-border bg-background shadow-[0_30px_80px_-20px_rgba(11,22,17,0.5)]"
       >
         <label className="flex items-center gap-3 border-b border-border px-5 py-4">
           <span className="font-mono text-sm text-accent-strong" aria-hidden="true">
