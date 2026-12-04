@@ -27,13 +27,13 @@ export default function SiteHeader({ links }: { links: NavLink[] }) {
             <Link
               href={parent}
               aria-label={`Back to ${parentLabel}`}
-              className="press flex min-h-[44px] items-center rounded-[10px] border border-border bg-background px-3 font-sans text-[13px] font-medium text-foreground hover:bg-card"
+              className="press flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] border border-border bg-background px-3 font-sans text-[13px] font-medium text-foreground hover:bg-card"
             >
               <span aria-hidden="true">←</span>
               <span className="ml-1.5 hidden sm:inline">{parentLabel}</span>
             </Link>
           )}
-          <Link href="/" className="font-mono text-[13px] text-foreground hover:text-accent-strong">
+          <Link href="/" className="flex min-h-[44px] items-center font-mono text-[13px] text-foreground hover:text-accent-strong">
             herteoh.com<span className="text-muted-foreground">:~$</span>
           </Link>
         </div>
@@ -45,10 +45,11 @@ export default function SiteHeader({ links }: { links: NavLink[] }) {
                 const current = isCurrent(href);
                 return (
                   <li key={href}>
+                    {/* The ::after pad makes the tap area 44 px tall without moving the underline. */}
                     <Link
                       href={href}
                       aria-current={current ? "page" : undefined}
-                      className={`border-b pb-1 font-sans text-sm tracking-wide transition-colors duration-200 ${
+                      className={`relative border-b pb-1 font-sans text-sm after:absolute after:-inset-x-2 after:-inset-y-[11px] after:content-[''] tracking-wide transition-colors duration-200 ${
                         current
                           ? "border-accent text-foreground"
                           : "border-transparent text-muted-foreground hover:text-foreground"

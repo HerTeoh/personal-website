@@ -59,7 +59,7 @@ export default function CreditsPage() {
                         href={c.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-serif text-xl text-foreground hover:text-accent-strong transition-colors duration-200"
+                        className="relative font-serif text-xl text-foreground after:absolute after:inset-x-0 after:-inset-y-2.5 after:content-[''] hover:text-accent-strong transition-colors duration-200"
                       >
                         {c.name}
                       </a>
