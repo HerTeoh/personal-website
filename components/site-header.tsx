@@ -8,20 +8,35 @@ import type { NavLink } from "@/lib/nav";
 
 /**
  * Site header. Every page gets the brand, the Sound switch and "Jump to… ⌘K".
- * Inner pages also list the writing sections; the home page leaves them out
+ * Inner pages also get a back button and list the writing sections; the home page leaves them out
  * so it reads as one story (the sections are in "Where to next" and the footer).
  */
 export default function SiteHeader({ links }: { links: NavLink[] }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  // Back goes up one level (a note → Notes, a section → Home), not browser history, so it works from a shared link too.
+  const parent = pathname.split("/").slice(0, -1).join("/") || "/";
+  const parentLabel = links.find((l) => l.href === parent)?.label ?? "Home";
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-6 py-3 md:px-12">
-        <Link href="/" className="font-mono text-[13px] text-foreground hover:text-accent-strong">
-          herteoh.com<span className="text-muted-foreground">:~$</span>
-        </Link>
+        <div className="flex items-center gap-4">
+          {!isHome && (
+            <Link
+              href={parent}
+              aria-label={`Back to ${parentLabel}`}
+              className="press flex min-h-[44px] items-center rounded-[10px] border border-border bg-background px-3 font-sans text-[13px] font-medium text-foreground hover:bg-card"
+            >
+              <span aria-hidden="true">←</span>
+              <span className="ml-1.5 hidden sm:inline">{parentLabel}</span>
+            </Link>
+          )}
+          <Link href="/" className="font-mono text-[13px] text-foreground hover:text-accent-strong">
+            herteoh.com<span className="text-muted-foreground">:~$</span>
+          </Link>
+        </div>
 
         {!isHome && (
           <nav aria-label="Sections" className="order-3 w-full sm:order-none sm:w-auto">

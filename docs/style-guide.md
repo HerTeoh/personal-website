@@ -146,7 +146,7 @@ Tailwind's 4 px scale throughout. The common steps:
 ### Every page
 
 ```
-┌ Header (sticky, ~69 px): herteoh.com:~$ · [section nav on inner pages] · Sound · Jump to… ⌘K
+┌ Header (sticky, ~69 px): [← Back on inner pages] herteoh.com:~$ · [section nav on inner pages] · Sound · Jump to… ⌘K
 │   bg-background/90 + backdrop blur, hairline bottom border
 ├ Page content
 └ Footer (.paper, border-top): name, "Still building.", sitemap columns, small print
@@ -176,6 +176,9 @@ Status bar (fixed bottom): ● current chapter · ⌘K jump · sound
   `opacity` change, so it stays smooth.
 - All stack cards must be direct siblings in `<main>` (a wrapper ends their stickiness early).
 - Each card keeps `data-chapter` so the status bar knows where you are.
+- **Jump targets:** a chapter's `#chapter-…` id sits on a zero-height `<span>` just before
+  its card, not on the card. Next.js won't scroll to a sticky element, and a card that is
+  already stuck can't be scrolled back to, so ⌘K, the 1–5 keys and footer links would do nothing.
 
 ### Chapter card
 
