@@ -210,7 +210,7 @@ Small print       (xs, muted)
 - **Solid buttons:** `bg-foreground text-background rounded-full`, hover to
   `bg-accent-strong`.
 - **Filter chips:** `rounded-full border px-4 py-2 text-xs`; selected is solid forest.
-- **Inline links** (`.inline-link`): accent-strong text, 2 px orange underline; on hover
+- **Inline links** (`.inline-link`): accent-strong text and a 2 px accent-strong underline (one orange, never mixed with `--accent`); on hover
   the fill becomes accent-strong with paper text.
 - **Eyebrow:** `w-8 h-px bg-accent` rule + `text-xs uppercase tracking-widest` label.
 - **Caret:** an orange block that blinks (`.caret`) after a terminal line.
