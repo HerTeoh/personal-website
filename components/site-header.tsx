@@ -27,7 +27,7 @@ export default function SiteHeader({ links }: { links: NavLink[] }) {
             <Link
               href={parent}
               aria-label={`Back to ${parentLabel}`}
-              className="press flex min-h-[44px] items-center rounded-[10px] border border-border bg-background px-3 font-sans text-[13px] font-medium text-foreground hover:bg-card"
+              className="press flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] border border-border bg-background px-3 font-sans text-[13px] font-medium text-foreground hover:bg-card"
             >
               <span aria-hidden="true">←</span>
               <span className="ml-1.5 hidden sm:inline">{parentLabel}</span>
