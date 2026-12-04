@@ -65,7 +65,7 @@ export default function SiteFooter() {
       </div>
 
       <div className="mx-auto mt-14 flex max-w-[1200px] flex-wrap items-center justify-between gap-4 border-t border-border pt-5 font-mono text-xs text-muted-foreground">
-        <span>⌘K jump · N notes · W now · ? all shortcuts</span>
+        <span>⌘K jump · H home · N notes · W now · ? all shortcuts</span>
         <span>Personal views only, not investment advice.</span>
       </div>
     </footer>

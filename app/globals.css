@@ -85,7 +85,7 @@ body, .paper, .paper-dark {
 /* Links that read as part of a sentence ("Where to next") */
 .inline-link {
   color: var(--accent-strong);
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent-strong); /* same orange as the text: two oranges together read as a mismatch */
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 .inline-link:hover {
