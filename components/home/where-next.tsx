@@ -14,8 +14,8 @@ export default function WhereNext({ links }: { links: NextLink[] }) {
       id="where-next"
       data-chapter="where --next"
       aria-labelledby="where-next-title"
-      className="px-6 pb-28 pt-[380px] md:px-12"
-      style={{ background: "linear-gradient(#2C1F14, #FAF7F2 320px)" }}
+      data-stack
+      className="paper rounded-t-[32px] bg-background px-6 pb-28 pt-28 shadow-[0_-24px_50px_rgba(11,22,17,0.14)] md:px-12"
     >
       <div className="mx-auto max-w-[1200px]">
         <h2 id="where-next-title" className="mb-6 font-mono text-[13px] font-normal text-muted-foreground">

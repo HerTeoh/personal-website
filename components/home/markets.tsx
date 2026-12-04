@@ -14,12 +14,12 @@ export function MarketsLine() {
   return (
     <figure ref={ref} className="m-0">
       <svg viewBox="0 0 520 300" className="block w-full" role="img" aria-label="A price line forming, as a symbol of markets">
-        <line x1="30" y1="270" x2="490" y2="270" stroke="#5A4636" strokeWidth={1} />
-        <polyline points={LINE} fill="none" stroke="#5A4636" strokeWidth={1.5} />
+        <line x1="30" y1="270" x2="490" y2="270" stroke="#3E5248" strokeWidth={1} />
+        <polyline points={LINE} fill="none" stroke="#3E5248" strokeWidth={1.5} />
         <polyline
           points={LINE}
           fill="none"
-          stroke="#E08A5A"
+          stroke="#F59A66"
           strokeWidth={2.5}
           strokeDasharray={700}
           strokeDashoffset={inView || reduce ? 0 : 700}
@@ -40,15 +40,15 @@ export function CoverageTape() {
   const names = coverage.map(([, name]) => name);
   return (
     <div className="mt-[72px]">
-      <p className="mx-auto mb-3 max-w-[1200px] px-6 font-mono text-xs text-[#CDBBA7] md:px-12">
+      <p className="mx-auto mb-3 max-w-[1200px] px-6 font-mono text-xs text-[#C9D3C8] md:px-12">
         coverage · ASEAN and North Asia
       </p>
       <p className="sr-only">Markets covered: {names.slice(0, -1).join(", ")} and {names[names.length - 1]}.</p>
-      <div className="overflow-hidden border-y border-[#5A4636]" aria-hidden="true">
+      <div className="overflow-hidden border-y border-[#3E5248]" aria-hidden="true">
         <div className="tape flex w-max font-mono text-sm tracking-wide text-background">
           {[...coverage, ...coverage].map(([code, name], i) => (
             <span key={`${code}-${i}`} className="whitespace-nowrap px-[30px] py-4">
-              <span className="mr-2.5 text-[#E08A5A]">{code}</span>
+              <span className="mr-2.5 text-[#F59A66]">{code}</span>
               {name}
             </span>
           ))}

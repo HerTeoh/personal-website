@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/json-ld";
 import Career from "@/components/home/career";
 import Hero from "@/components/home/hero";
+import StackEffect from "@/components/home/stack-effect";
 import StatusBar from "@/components/home/status-bar";
 import WhereNext, { type NextLink } from "@/components/home/where-next";
 import { hasPrinciples } from "@/lib/principles";
@@ -35,6 +36,7 @@ export default function Home() {
         <Career />
         <WhereNext links={nextLinks()} />
       </main>
+      <StackEffect />
       <StatusBar />
     </>
   );

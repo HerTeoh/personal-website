@@ -93,6 +93,14 @@ export const credits: Credit[] = [
     usedFor: "The simplified world map in the Foundation chapter.",
     category: "Icons & graphics",
   },
+  {
+    name: "Paper001",
+    creator: "ambientCG (Lennart Demes)",
+    href: "https://ambientcg.com/view?id=Paper001",
+    license: "CC0-1.0",
+    usedFor: "The photographed paper grain under every page, turned grey and tiled.",
+    category: "Icons & graphics",
+  },
 
   // Styling
   {

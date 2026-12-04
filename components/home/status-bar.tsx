@@ -31,7 +31,7 @@ export default function StatusBar() {
 
   return (
     <div aria-hidden="true" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1296px] items-center justify-between gap-4 px-6 py-2.5 font-mono text-xs text-[#5A4636] md:px-12">
+      <div className="mx-auto flex max-w-[1296px] items-center justify-between gap-4 px-6 py-2.5 font-mono text-xs text-[#3E5248] md:px-12">
         <span>
           <span className="text-accent">●</span> {label}
         </span>

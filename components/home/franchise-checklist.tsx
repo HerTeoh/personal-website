@@ -20,7 +20,7 @@ export default function FranchiseChecklist() {
 
   return (
     <figure ref={ref} className="m-0 rounded-2xl bg-background p-6">
-      <p className="mb-3 flex justify-between gap-4 font-mono text-xs text-[#5A4636]">
+      <p className="mb-3 flex justify-between gap-4 font-mono text-xs text-[#3E5248]">
         <span>opening checklist · fitness franchise, Singapore</span>
         <span>
           <span className="text-accent-strong">{ticked}</span>/{steps.length}
@@ -39,7 +39,7 @@ export default function FranchiseChecklist() {
               <span
                 aria-hidden="true"
                 className={`inline-flex h-[22px] w-[22px] items-center justify-center rounded-md border-[1.5px] text-[13px] text-background transition-colors duration-300 ${
-                  isDone ? "border-accent bg-accent" : "border-[#B9A894] bg-transparent"
+                  isDone ? "border-accent bg-accent" : "border-[#B5B4A4] bg-transparent"
                 }`}
               >
                 {isDone ? "✓" : ""}

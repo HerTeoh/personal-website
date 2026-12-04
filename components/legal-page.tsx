@@ -9,7 +9,7 @@ export default function LegalPage({
   children: React.ReactNode;
 }) {
   return (
-    <main className="min-h-screen px-6 md:px-16 lg:px-24 pb-12 bg-background">
+    <main className="min-h-screen px-6 md:px-16 lg:px-24 pb-12 bg-background paper">
 
       <article className="max-w-2xl mt-16 md:mt-24">
         <h1 className="font-serif text-4xl md:text-5xl font-normal text-foreground leading-tight mb-4">

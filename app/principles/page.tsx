@@ -36,7 +36,7 @@ export default function PrinciplesPage() {
   const tags = orderTags(principles.flatMap((p) => p.tags ?? []));
 
   return (
-    <div className="min-h-screen bg-background px-6 md:px-16 lg:px-24 pb-12">
+    <div className="paper min-h-screen bg-background px-6 md:px-16 lg:px-24 pb-12">
 
       <main className="max-w-3xl py-20 md:py-28">
         <FadeIn>

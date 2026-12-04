@@ -3,16 +3,19 @@
 @tailwind utilities;
 
 :root {
-  /* Core palette */
-  --background: #FAF7F2;        /* warm cream */
-  --foreground: #2C1F14;        /* dark brown */
-  --muted: #EDE5D8;             /* warm taupe */
-  --muted-foreground: #7A6552;  /* medium warm brown */
-  --accent: #C4622D;            /* terracotta */
-  --accent-strong: #A34C1D;     /* darker terracotta for text (WCAG AA on cream) */
-  --accent-foreground: #FAF7F2; /* cream on terracotta */
-  --border: #DDD0BC;            /* warm border */
-  --card: #F5EFE6;              /* slightly deeper cream */
+  /* Real paper scan (ambientCG Paper001, CC0), turned grey so it adds grain, not colour. */
+  --paper: url("/textures/paper.jpg");
+  /* Palette: paper (neutral), forest green (colour), safety orange (accent, 133° from forest).
+     Full rules in docs/style-guide.md. */
+  --background: #F1ECE2;        /* paper */
+  --foreground: #1F3A2E;        /* forest green: text, dark card (10.5:1 on paper) */
+  --muted: #E6DFD1;             /* deeper paper */
+  --muted-foreground: #4C5A52;  /* grey-green for secondary text (6.2:1 on paper) */
+  --accent: #E2672A;            /* safety orange: marks, caret, rules (not for small text) */
+  --accent-strong: #8E3C17;     /* burnt orange for accent text (6.4:1 on paper) */
+  --accent-foreground: #F1ECE2; /* paper on accent-strong */
+  --border: #D6CEBE;            /* paper edge */
+  --card: #E9E3D6;              /* slightly deeper paper */
 }
 
 * {
@@ -27,6 +30,7 @@ html {
 
 body {
   background-color: var(--background);
+  background-image: var(--paper);
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -41,6 +45,31 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent-strong);
   outline-offset: 3px;
+}
+
+/* Paper grain on any surface: set its background-color, add .paper (light) or .paper-dark. */
+body, .paper, .paper-dark {
+  background-size: 512px;
+  background-blend-mode: overlay;
+}
+.paper, .paper-dark { background-image: var(--paper); }
+.paper-dark { background-blend-mode: soft-light; }
+
+/* Home page card stack (see components/home/stack-effect.tsx) */
+[data-stack] {
+  position: sticky;
+  top: 0;
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--cover, 0) * 0.05));
+}
+[data-stack]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #0B1611;
+  opacity: calc(var(--cover, 0) * 0.18);
+  pointer-events: none;
 }
 
 /* Buttons that physically press down (site-wide) */
@@ -60,7 +89,7 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 .inline-link:hover {
-  background-color: var(--accent);
+  background-color: var(--accent-strong);
   color: var(--accent-foreground);
 }
 
@@ -86,4 +115,6 @@ body {
   }
   .press, .press:active { transform: none; transition: none; }
   .caret, .tape, .pipe-dot { animation: none; }
+  [data-stack] { transform: none; }
+  [data-stack]::after { opacity: 0; }
 }

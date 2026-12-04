@@ -8,19 +8,18 @@ import OpsCity from "@/components/home/ops-city";
 const em = (s: string, dark = false) => <span className={dark ? "text-background" : "text-foreground"}>{s}</span>;
 
 /**
- * The career as five chapters. The background deepens a step with each one
- * (cream → sand → clay) and turns dark for Markets.
+ * The career as five chapters, each a card in the home page stack. The paper deepens
+ * a step with each one and Markets is the dark forest card.
  */
 export default function Career() {
   return (
-    <div id="about">
+    <>
       <Chapter
         id="foundation"
         number="01"
         meta="Minerva University"
         title="Foundation"
-        from="#FAF7F2"
-        to="#F3EADC"
+        bg="#ECE6DA"
         figure={<FoundationMap />}
       >
         <p>
@@ -35,8 +34,7 @@ export default function Career() {
         number="02"
         meta="Data Engineer · Neuron Mobility · reporting to the CTO"
         title="Data"
-        from="#F3EADC"
-        to="#ECDCC8"
+        bg="#E7E0D2"
         figure={<DataArchitecture />}
       >
         <p>
@@ -52,8 +50,7 @@ export default function Career() {
         number="03"
         meta="Operations Excellence · Neuron Mobility · under the COO"
         title="Operations"
-        from="#ECDCC8"
-        to="#E4CDB3"
+        bg="#E1D9CA"
         figure={<OpsCity />}
       >
         <p>
@@ -69,8 +66,7 @@ export default function Career() {
         number="04"
         meta="Entrepreneur · Fitness"
         title="Entrepreneurship"
-        from="#E4CDB3"
-        to="#DBBD9E"
+        bg="#DCD3C2"
         figure={<FranchiseChecklist />}
       >
         <p>
@@ -85,10 +81,8 @@ export default function Career() {
         number="05"
         meta="Public Equities · Singular Asset Management"
         title="Markets"
-        from="#DBBD9E"
-        to="#2C1F14"
+        bg="#1F3A2E"
         dark
-        topPad="pt-[360px]"
         figure={<MarketsLine />}
         after={<CoverageTape />}
       >
@@ -98,6 +92,6 @@ export default function Career() {
           operational perspective, and a comfort with complexity.
         </p>
       </Chapter>
-    </div>
+    </>
   );
 }

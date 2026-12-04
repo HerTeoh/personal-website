@@ -1,33 +1,17 @@
-"use client";
-
-import { useScroll, useTransform } from "motion/react";
-import * as m from "motion/react-m";
-import { useRef } from "react";
-import { useReducedMotionSafe } from "@/components/home/use-reduced-motion-safe";
 import FadeIn from "@/components/fade-in";
 
 /**
- * Opening screen in the terminal style. As you scroll away, the block eases up,
- * shrinks slightly and fades, handing over to the first chapter.
+ * Opening screen in the terminal style: the bottom card of the home page stack,
+ * which the first chapter slides over as you scroll.
  */
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotionSafe();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, -100]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-
   return (
     <section
-      ref={ref}
       data-chapter="~/intro"
-      className="flex min-h-[calc(100svh-72px)] flex-col justify-center overflow-hidden bg-background py-20"
+      data-stack
+      className="paper flex min-h-[calc(100svh-72px)] flex-col justify-center overflow-hidden bg-background py-20"
     >
-      <m.div
-        className="mx-auto w-full max-w-[1200px] origin-left px-6 will-change-transform md:px-12"
-        style={reduce ? undefined : { y, scale, opacity }}
-      >
+      <div className="mx-auto w-full max-w-[1200px] px-6 md:px-12">
         <FadeIn>
           <p className="font-mono text-sm text-muted-foreground">$ whoami</p>
         </FadeIn>
@@ -51,7 +35,7 @@ export default function Hero() {
             Singapore
           </p>
         </FadeIn>
-      </m.div>
+      </div>
     </section>
   );
 }

@@ -35,9 +35,9 @@ function Scooter() {
   // Side-on e-scooter, drawn so its wheels sit on the street line.
   return (
     <g transform="translate(-13 -15)">
-      <circle cx="5" cy="15" r="3.5" fill="#FAF7F2" stroke="#C4622D" strokeWidth={2} />
-      <circle cx="23" cy="15" r="3.5" fill="#FAF7F2" stroke="#C4622D" strokeWidth={2} />
-      <path d="M5 15 H19 L22 3 H25" fill="none" stroke="#2C1F14" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="5" cy="15" r="3.5" fill="#F1ECE2" stroke="#E2672A" strokeWidth={2} />
+      <circle cx="23" cy="15" r="3.5" fill="#F1ECE2" stroke="#E2672A" strokeWidth={2} />
+      <path d="M5 15 H19 L22 3 H25" fill="none" stroke="#1F3A2E" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
     </g>
   );
 }
@@ -50,7 +50,7 @@ export default function OpsCity() {
 
   return (
     <figure ref={ref} className="m-0">
-      <p className="mb-3 flex justify-between font-mono text-xs text-[#5A4636]">
+      <p className="mb-3 flex justify-between font-mono text-xs text-[#3E5248]">
         <span>fleet on the streets</span>
         <span>
           1 city → <span className="text-accent-strong">20 cities</span>
@@ -58,7 +58,7 @@ export default function OpsCity() {
       </p>
       <svg
         viewBox="0 0 520 320"
-        className="block w-full rounded-2xl border border-[#D4C2A8] bg-[#F7F0E5]"
+        className="block w-full rounded-2xl border border-[#CFC7B6] bg-[#F6F2EA]"
         role="img"
         aria-label="A city map with e-scooters riding their own looping routes around the blocks"
       >
@@ -66,7 +66,7 @@ export default function OpsCity() {
         {[[20, 20, 90, 56], [140, 20, 120, 56], [290, 20, 90, 56], [410, 20, 90, 56],
           [20, 106, 90, 70], [290, 106, 90, 70], [410, 106, 90, 70],
           [20, 276, 90, 40], [140, 280, 120, 36], [290, 274, 90, 42], [410, 270, 90, 46]].map(([x, y, w, h]) => (
-          <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} rx={6} fill="#EADCC8" />
+          <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} rx={6} fill="#E2DACB" />
         ))}
         <rect x="140" y="106" width="120" height="70" rx="6" fill="#DCE5D2" />
         {[91, 191].map((y) => (
