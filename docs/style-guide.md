@@ -239,7 +239,9 @@ Every new animation needs a reduced-motion fallback.
 ## 8. Accessibility checklist
 
 - Text contrast ≥ 4.5:1 (see the tables above); large display text ≥ 3:1.
-- Touch targets ≥ 44 px.
+- Touch targets ≥ 44 px, measured on a phone. Grow the tap area, not the look: an invisible
+  `::after` pad (header nav, Credits) or a 44 px row (footer sitemap). Links inside a sentence
+  are exempt.
 - Visible focus: 2 px `--accent-strong` outline, 3 px offset.
 - Decorative graphics `aria-hidden`; meaningful diagrams get `role="img"` and a label.
 - Never rely on orange alone to carry meaning.

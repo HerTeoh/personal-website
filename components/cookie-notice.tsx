@@ -43,7 +43,7 @@ export default function CookieNotice() {
       <button
         type="button"
         onClick={dismiss}
-        className="mt-4 sm:mt-0 shrink-0 rounded-full bg-foreground px-5 py-2.5 font-sans text-sm text-background hover:bg-accent-strong transition-colors duration-200"
+        className="mt-4 sm:mt-0 min-h-[44px] shrink-0 rounded-full bg-foreground px-5 py-2.5 font-sans text-sm text-background hover:bg-accent-strong transition-colors duration-200"
       >
         Got it
       </button>

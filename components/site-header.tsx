@@ -33,7 +33,7 @@ export default function SiteHeader({ links }: { links: NavLink[] }) {
               <span className="ml-1.5 hidden sm:inline">{parentLabel}</span>
             </Link>
           )}
-          <Link href="/" className="font-mono text-[13px] text-foreground hover:text-accent-strong">
+          <Link href="/" className="flex min-h-[44px] items-center font-mono text-[13px] text-foreground hover:text-accent-strong">
             herteoh.com<span className="text-muted-foreground">:~$</span>
           </Link>
         </div>

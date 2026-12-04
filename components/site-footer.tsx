@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { chapters, sectionLinks, sitePages, upcomingSections } from "@/lib/nav";
 
-const linkClass = "text-foreground transition-colors duration-200 hover:text-accent-strong";
+// Each row is 44 px tall so links are easy to tap on a phone.
+const linkClass = "flex min-h-[44px] items-center text-foreground transition-colors duration-200 hover:text-accent-strong";
 
 /** Sitemap footer on every page: writing, about, and the small print. */
 export default function SiteFooter() {
@@ -23,15 +24,15 @@ export default function SiteFooter() {
         </div>
 
         <nav aria-label="Writing" className="min-w-0 flex-[1_1_150px]">
-          <p className="mb-4 font-mono text-xs text-muted-foreground">writing/</p>
-          <ul className="flex flex-col gap-3 font-sans text-[15px]">
+          <p className="mb-1 font-mono text-xs text-muted-foreground">writing/</p>
+          <ul className="flex flex-col font-sans text-[15px]">
             {writing.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={linkClass}>{l.label}</Link>
               </li>
             ))}
             {soon.map((label) => (
-              <li key={label} className="text-muted-foreground">
+              <li key={label} className="flex min-h-[44px] items-center gap-1 text-muted-foreground">
                 {label} <span className="font-mono text-[11px]">soon</span>
               </li>
             ))}
@@ -39,8 +40,8 @@ export default function SiteFooter() {
         </nav>
 
         <nav aria-label="About" className="min-w-0 flex-[1_1_150px]">
-          <p className="mb-4 font-mono text-xs text-muted-foreground">about/</p>
-          <ul className="flex flex-col gap-3 font-sans text-[15px]">
+          <p className="mb-1 font-mono text-xs text-muted-foreground">about/</p>
+          <ul className="flex flex-col font-sans text-[15px]">
             <li><Link href="/now" className={linkClass}>Now</Link></li>
             {chapters.map((l) => (
               <li key={l.href}>
@@ -51,8 +52,8 @@ export default function SiteFooter() {
         </nav>
 
         <nav aria-label="Site" className="min-w-0 flex-[1_1_150px]">
-          <p className="mb-4 font-mono text-xs text-muted-foreground">site/</p>
-          <ul className="flex flex-col gap-3 font-sans text-[15px]">
+          <p className="mb-1 font-mono text-xs text-muted-foreground">site/</p>
+          <ul className="flex flex-col font-sans text-[15px]">
             {sitePages.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={linkClass}>{l.label}</Link>
