@@ -23,7 +23,9 @@ export default function FadeIn({ children, className, delay = 0, y = 24 }: FadeI
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      // Start once the block's top is a little above the bottom of the screen. A share of the
+      // block (e.g. amount: 0.2) is never reached by one taller than five screens, like a long note.
+      viewport={{ once: true, amount: "some", margin: "0px 0px -10% 0px" }}
       transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
