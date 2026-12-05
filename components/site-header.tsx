@@ -33,13 +33,17 @@ export default function SiteHeader({ links }: { links: NavLink[] }) {
               <span className="ml-1.5 hidden sm:inline">{parentLabel}</span>
             </Link>
           )}
-          <Link href="/" className="flex min-h-[44px] items-center font-mono text-[13px] text-foreground hover:text-accent-strong">
+          {/* Under 360 px the brand would push the buttons to their own row; Back already leads home there. */}
+          <Link
+            href="/"
+            className={`${isHome ? "flex" : "hidden min-[360px]:flex"} min-h-[44px] items-center font-mono text-[13px] text-foreground hover:text-accent-strong`}
+          >
             herteoh.com<span className="text-muted-foreground">:~$</span>
           </Link>
         </div>
 
         {!isHome && (
-          <nav aria-label="Sections" className="order-3 w-full sm:order-none sm:w-auto">
+          <nav aria-label="Sections" className="order-3 w-full md:order-none md:w-auto">
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {links.map(({ href, label }) => {
                 const current = isCurrent(href);
