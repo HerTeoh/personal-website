@@ -223,7 +223,7 @@ Small print       (xs, muted)
 
 | Motion | Where | Details |
 |---|---|---|
-| Fade up | `FadeIn` | 24 px rise + fade, 0.8 s, ease `[0.22, 1, 0.36, 1]`, once, stagger 0.1–0.15 s |
+| Fade up | `FadeIn` | 24 px rise + fade, 0.8 s, ease `[0.22, 1, 0.36, 1]`, once, stagger 0.1–0.15 s. Starts when the block's top passes 90 % of the screen height (never a share of the block: long ones would never reach it) |
 | Card stack | Home | Scroll-linked; shrink 5 %, dim 18 % |
 | Caret blink | Hero | 1.1 s steps |
 | Ticker | Markets | 46 s loop, pauses on hover |
