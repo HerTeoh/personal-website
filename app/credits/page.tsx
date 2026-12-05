@@ -62,6 +62,8 @@ export default function CreditsPage() {
                         className="relative font-serif text-xl text-foreground after:absolute after:inset-x-0 after:-inset-y-2.5 after:content-[''] hover:text-accent-strong transition-colors duration-200"
                       >
                         {c.name}
+                        <span aria-hidden="true" className="ml-1.5 font-sans text-base text-muted-foreground">↗</span>
+                        <span className="sr-only"> (opens in a new tab)</span>
                       </a>
                       <p className="font-sans text-sm text-muted-foreground mt-1">
                         {c.creator}
