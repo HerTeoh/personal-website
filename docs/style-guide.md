@@ -118,10 +118,9 @@ Tailwind's 4 px scale throughout. The common steps:
 
 | Context | Value |
 |---|---|
-| Home content width | `max-w-[1200px]`, centred |
-| Home side padding | `px-6` (24 px), `md:px-12` (48 px) |
-| Inner page side padding | `px-6`, `md:px-16`, `lg:px-24` |
-| Inner page column | `max-w-3xl` (768 px), left-aligned |
+| Site edge (every page) | `.gutter`: 24 px, 48 px from `md`, then the edge of a centred 1200 px column. Header, page content, footer and status bar all share it |
+| Home content width | `max-w-[1200px]`, centred (`px-6 md:px-12` inside), the same edge as `.gutter` |
+| Inner page column | `max-w-3xl` (768 px), left-aligned on the site edge |
 | Chapter padding | `pt-28` (112 px) top, `pb-32` (128 px) bottom |
 | Inner page main | `py-20` / `md:py-28` |
 | Chapter columns | two `flex-[1_1_420px]` columns, `gap-16` (64 px); they stack when narrow |
@@ -214,6 +213,8 @@ Small print       (xs, muted)
   the fill becomes accent-strong with paper text.
 - **Eyebrow:** `w-8 h-px bg-accent` rule + `text-xs uppercase tracking-widest` label.
 - **Caret:** an orange block that blinks (`.caret`) after a terminal line.
+- **Emoji lists in notes:** a Markdown list whose every item starts with an emoji gets
+  `class="emoji-list"` (`lib/notes.ts`) and no bullets; the emoji is the marker.
 - **Diagrams:** flat SVG, forest lines, orange for the one moving or important thing,
   labels in mono or sans at 11–13 px.
 

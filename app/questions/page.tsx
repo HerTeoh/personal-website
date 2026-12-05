@@ -30,7 +30,7 @@ export default function QuestionsPage() {
   const tags = orderTags([...open, ...answered].flatMap((q) => q.tags ?? []));
 
   return (
-    <div className="paper min-h-screen bg-background px-6 md:px-16 lg:px-24 pb-12">
+    <div className="paper gutter min-h-screen bg-background pb-12">
 
       <main className="max-w-3xl py-20 md:py-28">
         <FadeIn>

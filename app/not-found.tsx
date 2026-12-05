@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex flex-col justify-center px-6 md:px-16 lg:px-24 py-12 bg-background paper">
+    <main className="gutter min-h-screen flex flex-col justify-center py-12 bg-background paper">
       <div className="flex items-center gap-4 mb-8">
         <span className="w-8 h-px bg-accent" aria-hidden="true" />
         <span className="font-sans text-xs text-muted-foreground tracking-widest uppercase">

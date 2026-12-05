@@ -72,6 +72,14 @@ body, .paper, .paper-dark {
   pointer-events: none;
 }
 
+/* One left/right edge for the whole site: 24 px on phones, 48 px from md, and on wide
+   screens the edge of a centred 1200 px column (same as the home chapters'
+   mx-auto max-w-[1200px] px-12). */
+.gutter { padding-inline: 1.5rem; }
+@media (min-width: 768px) {
+  .gutter { padding-inline: max(3rem, calc(50% - 552px)); }
+}
+
 /* Buttons that physically press down (site-wide) */
 .press {
   box-shadow: 0 3px 0 var(--border);
