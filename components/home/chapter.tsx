@@ -29,8 +29,9 @@ export default function Chapter({
 }) {
   return (
     <>
-      {/* Jump target: Next.js won't scroll to a sticky element, and a stuck card can't be scrolled back to. */}
-      <span id={`chapter-${id}`} aria-hidden="true" className="block h-0 scroll-mt-16" />
+      {/* Jump target: Next.js won't scroll to a sticky element, and a stuck card can't be scrolled back to.
+          69 px = the home header's height (one row at every width), so the card lands just under it. */}
+      <span id={`chapter-${id}`} aria-hidden="true" className="block h-0 scroll-mt-[69px]" />
       <section
         data-chapter={`${number} ${title.toLowerCase()}`}
         aria-labelledby={`chapter-${id}-title`}
