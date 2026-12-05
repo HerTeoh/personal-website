@@ -20,7 +20,7 @@ export default function Privacy() {
 
       <h2>What is collected</h2>
       <p>
-        I use <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a>,
+        I use <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter<span className="sr-only"> (opens in a new tab)</span></a>,
         a privacy-focused analytics service, to count page views. When a page
         loads, a small script sends GoatCounter a record of the visit, which
         includes:
@@ -47,6 +47,7 @@ export default function Privacy() {
         the{" "}
         <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">
           GitHub Privacy Statement
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
         .
       </p>
@@ -70,7 +71,7 @@ export default function Privacy() {
         Because no personal data that identifies you is stored, there is
         usually nothing to access or delete. If you have a question or request
         under Singapore&apos;s Personal Data Protection Act 2012, contact me via{" "}
-        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>.
       </p>
 
       <h2>Changes</h2>

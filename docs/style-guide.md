@@ -245,3 +245,5 @@ Every new animation needs a reduced-motion fallback.
 - Visible focus: 2 px `--accent-strong` outline, 3 px offset.
 - Decorative graphics `aria-hidden`; meaningful diagrams get `role="img"` and a label.
 - Never rely on orange alone to carry meaning.
+- Every link with `target="_blank"` ends with `<span className="sr-only"> (opens in a new tab)</span>`.
+  Standalone links (Credits) also show a muted `↗`; links inside a sentence don't.
