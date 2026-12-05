@@ -10,8 +10,8 @@ export default function SiteFooter() {
   const soon = upcomingSections();
 
   return (
-    <footer className="paper border-t border-border bg-background px-6 pb-20 pt-16 md:px-12">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap gap-x-16 gap-y-12">
+    <footer className="paper gutter border-t border-border bg-background pb-20 pt-16">
+      <div className="flex flex-wrap gap-x-16 gap-y-12">
         <div className="min-w-0 flex-[1_1_260px]">
           <p className="font-serif text-[32px] leading-tight text-foreground">Her Teoh</p>
           <p className="mt-2.5 flex items-center gap-2 font-sans text-sm text-muted-foreground">
@@ -65,7 +65,7 @@ export default function SiteFooter() {
         </nav>
       </div>
 
-      <div className="mx-auto mt-14 flex max-w-[1200px] flex-wrap items-center justify-between gap-4 border-t border-border pt-5 font-mono text-xs text-muted-foreground">
+      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5 font-mono text-xs text-muted-foreground">
         <span>⌘K jump · H home · N notes · W now · ? all shortcuts</span>
         <span>Personal views only, not investment advice.</span>
       </div>

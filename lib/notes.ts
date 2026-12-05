@@ -62,8 +62,20 @@ function readNote(file: string): Note | null {
     status: data.status as NoteStatus,
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     summary: data.summary ? String(data.summary) : "",
-    html: marked.parse(content, { async: false }),
+    html: markEmojiLists(marked.parse(content, { async: false })),
   };
+}
+
+/**
+ * Adds class="emoji-list" to a <ul> whose every item starts with an emoji, so the
+ * note page can drop its bullets (the emoji is the marker). Other lists keep theirs.
+ */
+export function markEmojiLists(html: string): string {
+  return html.replace(/<ul>([\s\S]*?)<\/ul>/g, (list, inner: string) => {
+    const items = inner.match(/<li>\s*(?:<p>)?\s*([^<\s]*)/g) ?? [];
+    const allEmoji = items.length > 0 && items.every((li) => /<li>\s*(?:<p>)?\s*\p{Extended_Pictographic}/u.test(li));
+    return allEmoji ? `<ul class="emoji-list">${inner}</ul>` : list;
+  });
 }
 
 /** All published notes, newest (by last update) first. */
