@@ -63,6 +63,7 @@ export default function PrinciplesList({ items, tags }: { items: Item[]; tags: s
                           className="normal-case tracking-normal text-sm text-foreground underline underline-offset-2 hover:text-accent-strong transition-colors duration-200"
                         >
                           Read the essay &rarr;
+                          <span className="sr-only"> (opens in a new tab)</span>
                         </a>
                       )}
                       {p.note && (

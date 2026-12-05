@@ -73,6 +73,7 @@ export default function NowPage() {
                             className="text-foreground underline underline-offset-2 hover:text-accent-strong transition-colors duration-200"
                           >
                             {item.text}
+                            <span className="sr-only"> (opens in a new tab)</span>
                           </a>
                         ) : (
                           item.text
@@ -95,6 +96,7 @@ export default function NowPage() {
             className="underline underline-offset-2 hover:text-accent-strong"
           >
             now page
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           , an idea from Derek Sivers. Personal views only, not investment advice.
         </p>
