@@ -31,6 +31,31 @@ const parked = [
   [125, 40], [395, 50], [200, 191], [275, 290], [480, 191], [40, 191], [275, 140], [275, 60],
 ];
 
+// Mirror the scooter on leftward legs. Routes are only M/H/V/Z, and animateMotion is paced,
+// so each leg's share of the route length is its share of the loop time. Vertical legs keep
+// the last facing (a route that starts vertical takes the facing it ends the loop on).
+function facing(d: string) {
+  const legs: [number, number][] = [];
+  let x = 0, y = 0, x0 = 0, y0 = 0;
+  for (const [, c, n] of d.matchAll(/([MHVZ])\s*([-\d.\s]*)/g)) {
+    const [a, b] = n.trim().split(/\s+/).map(Number);
+    if (c === "M") { x = x0 = a; y = y0 = b; continue; }
+    const [nx, ny] = c === "H" ? [a, y] : c === "V" ? [x, a] : [x0, y0];
+    legs.push([nx - x, Math.abs(nx - x) + Math.abs(ny - y)]);
+    [x, y] = [nx, ny];
+  }
+  const total = legs.reduce((s, [, len]) => s + len, 0);
+  let dir = Math.sign(legs.findLast(([dx]) => dx)?.[0] ?? 1);
+  const values: number[] = [], keyTimes: number[] = [];
+  let t = 0;
+  for (const [dx, len] of legs) {
+    if (dx) dir = Math.sign(dx);
+    if (values.at(-1) !== dir) { values.push(dir); keyTimes.push(t / total); }
+    t += len;
+  }
+  return { values: values.map((v) => `${v} 1`).join(";"), keyTimes: keyTimes.map((k) => +k.toFixed(4)).join(";") };
+}
+
 function Scooter() {
   // Side-on e-scooter, drawn so its wheels sit on the street line.
   return (
@@ -84,7 +109,10 @@ export default function OpsCity() {
               </g>
             ) : (
               <g>
-                <Scooter />
+                <g>
+                  <Scooter />
+                  <animateTransform attributeName="transform" type="scale" calcMode="discrete" dur={`${r.dur}s`} begin={`${r.begin}s`} repeatCount="indefinite" {...facing(r.d)} />
+                </g>
                 <animateMotion dur={`${r.dur}s`} begin={`${r.begin}s`} repeatCount="indefinite" path={r.d} />
               </g>
             )}
